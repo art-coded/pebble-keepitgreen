@@ -1,0 +1,93 @@
+{
+  "name": "keepitgreen",
+  "author": "_ArtCoded",
+  "version": "1.0.1",
+  "keywords": ["pebble-app"],
+  "private": true,
+  "dependencies": {
+        "@rebble/clay": "^1.0.8"
+    },
+  "pebble": {
+    "displayName": "Keep it Green",
+    "uuid": "5339350d-8f95-4a39-9bf4-511ee498ff9d",
+    "sdkVersion": "3",
+    "capabilities": [ "health", "configurable" ],
+    "enableMultiJS": true,
+	"messageKeys": [
+            "steps_activate",
+			"steps_target",
+			"hrate_activate",
+			"hrate_max"
+        ],
+    "targetPlatforms": [
+      "emery"
+    ],
+    "watchapp": {
+      "watchface": true
+    },
+    "resources": {
+      "media": [
+        {
+			    "type": "font",
+			    "name": "FONT_CHAKRAPETCH_BOLD_18",
+			    "file": "fonts/CHAKRAPETCH_BOLD_18.ttf"
+		    },
+        {
+			    "type": "font",
+			    "name": "FONT_ROBOTOMONO_BOLD_16",
+			    "file": "fonts/ROBOTOMONO_BOLD_16.ttf"
+		    },
+        {
+			    "type": "bitmap",
+			    "name": "BACK",
+			    "file": "img/back.png"
+		    },
+        {
+			    "type": "bitmap",
+			    "name": "CHARG",
+			    "file": "img/charging.png"
+		    },
+        {
+			    "type": "bitmap",
+			    "name": "BTC",
+			    "file": "img/bt_connected.png"
+		    },
+        {
+			    "type": "bitmap",
+			    "name": "BTD",
+			    "file": "img/bt_disconnected.png"
+		    },
+        {
+			    "type": "bitmap",
+			    "name": "STEPS",
+			    "file": "img/steps.png"
+		    },
+        {
+			    "type": "bitmap",
+			    "name": "HEART",
+			    "file": "img/heart.png"
+		    },
+        {
+			    "type": "bitmap",
+			    "name": "HOUR",
+			    "file": "img/hour.png"
+		    },
+        {
+			    "type": "bitmap",
+			    "name": "MINUTE",
+			    "file": "img/minute.png"
+		    },
+        {
+			    "type": "bitmap",
+			    "name": "SIX",
+			    "file": "img/6.png"
+		    },
+        {
+			    "type": "bitmap",
+			    "name": "NINE",
+			    "file": "img/9.png"
+		    }
+      ]
+    }
+  }
+}
