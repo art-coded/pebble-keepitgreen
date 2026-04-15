@@ -46,6 +46,7 @@ typedef struct ClaySettings {
   int steps_target;
   bool hrate_activate;
   int hrate_max;
+  bool transparent_hands_activate;
 } ClaySettings;
 
 static ClaySettings settings;
@@ -55,6 +56,7 @@ static void prv_default_settings() {
   settings.steps_target = 5000;
   settings.hrate_activate = true;
   settings.hrate_max = 176;
+  settings.transparent_hands_activate = false;
 }
 
 static void prv_save_settings() {
@@ -141,7 +143,7 @@ static void draw_steps(GContext *ctx, GRect bounds) {
     int steps_by_level = obj / levels;
 
     // TEST
-    //s_step_count=5202;
+    //s_step_count=635;
 
     int nb_levels_cleared = s_step_count / steps_by_level;
     if (nb_levels_cleared > levels) nb_levels_cleared = levels;
@@ -216,7 +218,7 @@ static void draw_heart(GContext *ctx, GRect bounds) {
     int fcmax = settings.hrate_max;
 
     //TEST
-    //s_heart_rate = 173;
+    //s_heart_rate = 70;
     
     // Calculate percentage to the maximum heart rate
     int32_t max_percent = ((int32_t)s_heart_rate *100) / fcmax;
@@ -350,6 +352,13 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
   draw_date(ctx, bounds);
   
   // Hour
+  s_hour_bitmap = gbitmap_create_with_resource(RESOURCE_ID_HOUR);
+  s_minute_bitmap = gbitmap_create_with_resource(RESOURCE_ID_MINUTE);
+  if (settings.transparent_hands_activate){
+    s_hour_bitmap = gbitmap_create_with_resource(RESOURCE_ID_THOUR);
+    s_minute_bitmap = gbitmap_create_with_resource(RESOURCE_ID_TMINUTE);
+  }
+
   time_t temp = time(NULL);
   struct tm *tick_time = localtime(&temp);
   
@@ -364,7 +373,9 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
     hr_angle += (TRIG_MAX_ANGLE * tick_time->tm_min) / (12 * 60);
     
     // Drawing Hour hand
+    graphics_context_set_compositing_mode(ctx, GCompOpSet);
     graphics_draw_rotated_bitmap(ctx, s_hour_bitmap, hr_pivot, hr_angle, screen_center);
+    graphics_context_set_compositing_mode(ctx, GCompOpAssign);
   }
   if (s_minute_bitmap) {
     GRect min_bounds = gbitmap_get_bounds(s_minute_bitmap);
@@ -374,7 +385,9 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
     int32_t min_angle = (TRIG_MAX_ANGLE * tick_time->tm_min) / 60;
     
     // Drawing minute hand
+    graphics_context_set_compositing_mode(ctx, GCompOpSet);
     graphics_draw_rotated_bitmap(ctx, s_minute_bitmap, min_pivot, min_angle, screen_center);
+    graphics_context_set_compositing_mode(ctx, GCompOpAssign);
     
   }
   
@@ -457,6 +470,10 @@ static void main_window_load(Window *window) {
   
   s_hour_bitmap = gbitmap_create_with_resource(RESOURCE_ID_HOUR);
   s_minute_bitmap = gbitmap_create_with_resource(RESOURCE_ID_MINUTE);
+  if (settings.transparent_hands_activate){
+    s_hour_bitmap = gbitmap_create_with_resource(RESOURCE_ID_THOUR);
+    s_minute_bitmap = gbitmap_create_with_resource(RESOURCE_ID_TMINUTE);
+  }
   
   s_six_bitmap = gbitmap_create_with_resource(RESOURCE_ID_SIX);
   s_nine_bitmap = gbitmap_create_with_resource(RESOURCE_ID_NINE);
@@ -508,9 +525,14 @@ static void inbox_received_callback(DictionaryIterator *iterator, void *context)
   if (max_hrate_t) {
     settings.hrate_max = atoi(max_hrate_t->value->cstring);
   }
+
+  Tuple *activate_transparent_hands_t = dict_find(iterator, MESSAGE_KEY_transparent_hands_activate);
+  if (activate_transparent_hands_t) {
+    settings.transparent_hands_activate = activate_transparent_hands_t->value->int32 == 1;
+  }  
   
   // Save and apply if any settings were changed
-  if (activate_steps_t || target_steps_t) {
+  if (activate_steps_t || target_steps_t || activate_hrate_t || max_hrate_t || activate_transparent_hands_t) {
     prv_save_settings();
     layer_mark_dirty(s_canvas_layer);
   }

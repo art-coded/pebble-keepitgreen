@@ -14,11 +14,30 @@ module.exports = [
     "items": [
       {
         "type": "heading",
+        "defaultValue": "Hands"
+      },
+      {
+        "type": "text",
+        "defaultValue": "Choose between transparent or plain hands (default: plain)"
+      },
+      {
+        "type": "toggle",
+        "messageKey": "transparent_hands_activate",
+        "defaultValue": false,
+        "label": "Activate transparent hands"
+      }
+    ]
+  },
+  {
+    "type": "section",
+    "items": [
+      {
+        "type": "heading",
         "defaultValue": "Steps"
       },
       {
         "type": "text",
-        "defaultValue": "De/Activate Steps information. You can also set you daily target (default : 5000)."
+        "defaultValue": "De/Activate Steps information. You can also set your daily target (default : 5000)."
       },
       {
         "type": "toggle",
